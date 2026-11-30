@@ -150,6 +150,13 @@
     { id: 'w1127-reunion-coni', titulo: 'Reunión con Coni para juntar las tablas del panel (lunes en la tarde)', plazo: '2026-11-30', prioridad: 1, notas: '' },
     { id: 'w1126-metrica-antiguedad', titulo: 'Recibir de Isaac la métrica de antigüedad (script, condiciones, carpetas)', plazo: '', prioridad: 2,
       notas: 'Se calcula los primeros días del mes sobre el mes anterior.' },
+    // Llamada con William (30-nov, 12:26): flujo 4006 falsa entrega, revisión de evidencias
+    { id: 'w1130-4006-seller-50', titulo: 'Flujo 4006: revisar los 50 casos de seller y llenar AE/AF en el Consolidado 4006', plazo: '2026-12-01', prioridad: 1,
+      notas: 'Hoja BBDD, filas en amarillo en la columna CLASIFICACIÓN (despacho directo desde seller). Tarea «Solicitud de evidencia Seller 3P», fotos en Relacionado. Ver que la dirección calce (Pantalla Única + Street View). AE: Asume SAC (evidencia válida) / No asume SAC. Plazo puesto por Claude: avanzar lo más posible.' },
+    { id: 'w1130-4006-dudas', titulo: 'Escribirle a William las dudas de evidencias del 4006', plazo: '2026-12-01', prioridad: 1,
+      notas: 'Ej.: seller sin fotos en Relacionado; ¿basta con que calce la dirección sin ver la OC?' },
+    { id: 'w1130-4006-hd', titulo: 'Flujo 4006: casos de HD «Entrega de forma correcta» (para la reunión de los viernes)', plazo: '', prioridad: 2,
+      notas: 'William los pasa después de los 50 de seller. Tarea «Solicitud de evidencia GDR 3P» (links tinyurl). Criterio: bulto con OC que coincide + domicilio con numeración + receptor; conserjería vale si calza.' },
   ];
   (function aplicarPaquetes() {
     let entregados = [];
@@ -251,6 +258,13 @@
         const it = estado.items.find((i) => i.id === id);
         if (it && !it.lista) { it.lista = true; it.listaEn = Date.now(); it.notas = (it.notas ? it.notas + ' ' : '') + nota; }
       });
+    } },
+    // Llamada con William 30-nov: la revisión de reinsistencias se explicó (flujo 4006); cupón pasa al 1-dic
+    { id: 'aj-1130-rein-explicada', fn: () => {
+      const it = estado.items.find((i) => i.id === 'w1126-rein-revision');
+      if (it && !it.lista) { it.lista = true; it.listaEn = Date.now(); it.notas = (it.notas ? it.notas + ' ' : '') + 'Explicado el 30-nov (flujo 4006). Sigue en las tareas de los 50 casos de seller y de HD.'; }
+      const cu = estado.items.find((i) => i.id === 'w1126-cupon-promocional');
+      if (cu && !cu.lista) { cu.plazo = '2026-12-01'; cu.notas = (cu.notas ? cu.notas + ' ' : '') + 'Se ve el 1-dic (dicho en la llamada del 30-nov).'; }
     } },
   ];
   (function aplicarAjustes() {
