@@ -157,6 +157,26 @@
       notas: 'Ej.: seller sin fotos en Relacionado; ¿basta con que calce la dirección sin ver la OC?' },
     { id: 'w1130-4006-hd', titulo: 'Flujo 4006: casos de HD «Entrega de forma correcta» (para la reunión de los viernes)', plazo: '', prioridad: 2,
       notas: 'William los pasa después de los 50 de seller. Tarea «Solicitud de evidencia GDR 3P» (links tinyurl). Criterio: bulto con OC que coincide + domicilio con numeración + receptor; conserjería vale si calza.' },
+    // Reunión de equipo 1-dic (~10:35): panel C&D, hoja M20, flujos, slide y revisor 4006
+    { id: 'w1201-panel-ajustes', titulo: 'Panel C&D: ajustar las hojas 1 y 2 según William (solo cambio y devolución)', plazo: '2026-12-03', prioridad: 1,
+      notas: 'Filtrar por N2 Cambio o Devolución: fuera reposición, entregas, intentos y retraso en la entrega (XO = reposición; RLO = retiro/devolución). Separar cambio y devolución (verde = retiro). Nombres: «Folio atrasado» y «Folio con fecha pactada hoy / mañana / futura / sin fecha» (los folios no vencen). NULL → «Sin información».' },
+    { id: 'w1201-panel-hoja-m20', titulo: 'Panel C&D: hoja 3 «M20» con Coni (motivo → acción cerrar / revisar)', plazo: '2026-12-03', prioridad: 1,
+      notas: 'Desde la escalera / orquestador, columna motivo. Ej.: «SKU con devolución y NC» → cerrar; el resto → revisar, salvo feedback. Área: LR, SERNAC, Backoffice, Desarrollo (¿queda?). 4 tarjetas (para cerrar, por revisar, total de folios…), tabla con filtros y descarga. Solo la tipología actual. Pedir a William la lista completa de motivos → acción.' },
+    { id: 'w1201-reunion-jueves', titulo: 'Coordinar con Coni la reunión del jueves en la tarde para mostrarle el panel a William', plazo: '2026-12-03', prioridad: 1,
+      notas: 'Después se presenta a Gonzalo / Thierry [?] y van los dos. Si no, «el martes que viene» = 8-dic, que es feriado: confirmar fecha.' },
+    { id: 'w1201-sospecha-oficial', titulo: 'Cliente sospecha producto falso: revisarlo y subirlo como oficial', plazo: '2026-12-02', prioridad: 1,
+      notas: 'Pasaron los 5 días hábiles sin observaciones ni revisión. Plazo puesto por Claude.' },
+    { id: 'w1201-reembolso-n2', titulo: 'Revisar que Reembolso por devolución esté en el N2 «Cambio y devolución» del portal', plazo: '2026-12-02', prioridad: 2,
+      notas: 'Todos los flujos de C&D van ahí, aunque en las reglas el N2 sea solo Devolución. Plazo puesto por Claude.' },
+    { id: 'w1201-flujos-observaciones', titulo: 'Flujos subidos: seguir las observaciones, corregir y subir a oficial', plazo: '', prioridad: 2,
+      notas: 'Regla: observación corregible → corregir y subir. A los 5 días hábiles (lunes a viernes) sin observaciones → oficial. Gift Card espera revalidación.' },
+    { id: 'w1201-slide-flujos', titulo: 'Slide de flujos para la presentación de diciembre', plazo: '2026-12-07', prioridad: 2,
+      notas: 'No puede crecer más de lo que ya está. Coordinar con Coni; también hay que actualizar la slide del panel. Plazo puesto por Claude.' },
+    { id: 'w1201-revisor-ajustes', titulo: 'Revisor 4006: ajustes pedidos por William', plazo: '2026-12-04', prioridad: 2,
+      notas: '1) Mostrar la OC para cruzar y renombrar el campo que hoy copia la suborden. 2) Marca de revisado. 3) Cruzar por número de caso, no por fila. 4) Cuadro de montos: asume SAC vs asumen otros. 5) Lógica por comentario de HD: folio con devolución → nadie asume; entrega correcta → pelear con HD; Falaflex → casi siempre asume SAC. 6) Fecha de carga de Conciliaciones como prioridad. Plazo puesto por Claude.' },
+    { id: 'w1201-revisor-isaac', titulo: 'Mostrarle el revisor 4006 a Isaac', plazo: '', prioridad: 3, notas: 'Lo pidió William.' },
+    { id: 'w1201-reporte-mensual', titulo: 'Pedir a William el reporte mensual de reinsistencias como ejemplo', plazo: '', prioridad: 3,
+      notas: 'Lo arma con un proyecto en Claude (barras por mes, asumido / no asumido, motivos). Sirve para el corte semanal del revisor.' },
   ];
   (function aplicarPaquetes() {
     let entregados = [];
@@ -265,6 +285,15 @@
       if (it && !it.lista) { it.lista = true; it.listaEn = Date.now(); it.notas = (it.notas ? it.notas + ' ' : '') + 'Explicado el 30-nov (flujo 4006). Sigue en las tareas de los 50 casos de seller y de HD.'; }
       const cu = estado.items.find((i) => i.id === 'w1126-cupon-promocional');
       if (cu && !cu.lista) { cu.plazo = '2026-12-01'; cu.notas = (cu.notas ? cu.notas + ' ' : '') + 'Se ve el 1-dic (dicho en la llamada del 30-nov).'; }
+    } },
+    // Reunión de equipo 1-dic: plazos del panel, avance del 4006 y Cupón con la Pame
+    { id: 'aj-1201-reunion-equipo', fn: () => {
+      const pa = estado.items.find((i) => i.id === 'w1126-panel-folios');
+      if (pa && !pa.lista) { pa.plazo = '2026-12-03'; pa.notas = (pa.notas ? pa.notas + ' ' : '') + '1-dic: presentar a William el jueves 3-dic en la tarde (ver tareas del 1-dic).'; }
+      const cu = estado.items.find((i) => i.id === 'w1126-cupon-promocional');
+      if (cu && !cu.lista) { cu.titulo = 'Flujo Cupón promocional: reunión con la Pame (1-dic, 16:30) y avanzar el flujo'; cu.plazo = '2026-12-04'; cu.prioridad = 2; cu.notas = (cu.notas ? cu.notas + ' ' : '') + '1-dic: William lo quiere esta semana, pero no es la máxima prioridad.'; }
+      const s50 = estado.items.find((i) => i.id === 'w1130-4006-seller-50');
+      if (s50 && !s50.lista) s50.notas = (s50.notas ? s50.notas + ' ' : '') + 'Al 1-dic: 24 de 50 revisados con el revisor 4006.';
     } },
   ];
   (function aplicarAjustes() {
