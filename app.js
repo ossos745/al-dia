@@ -177,6 +177,13 @@
     { id: 'w1201-revisor-isaac', titulo: 'Mostrarle el revisor 4006 a Isaac', plazo: '', prioridad: 3, notas: 'Lo pidió William.' },
     { id: 'w1201-reporte-mensual', titulo: 'Pedir a William el reporte mensual de reinsistencias como ejemplo', plazo: '', prioridad: 3,
       notas: 'Lo arma con un proyecto en Claude (barras por mes, asumido / no asumido, motivos). Sirve para el corte semanal del revisor.' },
+    // Audio «Mejoras para el panel» (William, 2-dic 08:50): fecha de creación del caso y rangos de antigüedad
+    { id: 'w1202-panel-rangos', titulo: 'Panel C&D hoja 2: agregar fecha de creación del caso y rango de antigüedad', plazo: '2026-12-03', prioridad: 1,
+      notas: 'Rangos de William: 0 a 3 / 4 a 6 / 7 a 10 / M10 / M15 / M20 / M30 (+10 +15). Gráfico «al revés»: tabla dinámica área × rango. Plazo puesto por Claude (reunión del jueves).' },
+    { id: 'w1202-fuente-creacion', titulo: 'Definir con Coni de dónde sale la fecha de creación del caso', plazo: '2026-12-03', prioridad: 1,
+      notas: 'Opción 1: que su script la sume desde el orquestador (sin costo). Opción 2: Salesforce en la consulta (~10 GB por ejecución). Ver también si la marca M20 sale de la antigüedad. Plazo puesto por Claude.' },
+    { id: 'w1202-confirmar-rangos', titulo: 'Confirmar con William los cortes de M10, M15, M20 y M30 y qué es «+10 +15»', plazo: '2026-12-03', prioridad: 2,
+      notas: 'Supuesto: M10 = 11 a 15, M15 = 16 a 20, M20 = 21 a 30, M30 = 31 o más; días corridos. Plazo puesto por Claude.' },
   ];
   (function aplicarPaquetes() {
     let entregados = [];
