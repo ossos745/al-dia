@@ -184,6 +184,15 @@
       notas: 'Opción 1: que su script la sume desde el orquestador (sin costo). Opción 2: Salesforce en la consulta (~10 GB por ejecución). Ver también si la marca M20 sale de la antigüedad. Plazo puesto por Claude.' },
     { id: 'w1202-confirmar-rangos', titulo: 'Confirmar con William los cortes de M10, M15, M20 y M30 y qué es «+10 +15»', plazo: '2026-12-03', prioridad: 2,
       notas: 'Supuesto: M10 = 11 a 15, M15 = 16 a 20, M20 = 21 a 30, M30 = 31 o más; días corridos. Plazo puesto por Claude.' },
+    // Audio «Flujo cupón promocional» (4-dic 09:36): explicación del Backoffice
+    { id: 'w1204-cupon-flujograma', titulo: 'Flujo Cupón promocional: armar el flujograma en draw.io', plazo: '2026-12-04', prioridad: 1,
+      notas: 'Carriles Cliente · Ejecutivo BO · Área Comercial. Top F → se avanza con o sin evidencia; no Top F → panel de precios; prueba tangible → aprobar; sin nada → escalar a Comercial (desactivado / cupón limitado). Aplica → código nuevo al cliente o descuento manual; pago combinado → gift card por el valor del cupón. No corresponde → informar y cerrar. Plazo: esta semana (William, 1-dic).' },
+    { id: 'w1204-cupon-dudas', titulo: 'Cupón promocional: preguntarle a la Pame por Teams las dudas del flujo', plazo: '2026-12-04', prioridad: 1,
+      notas: 'Qué es el panel de precios; cómo se escala a Comercial; cómo se hace el descuento manual («con descuento no aplicado»: ¿otro N3 o tarea?); cómo se emite la GC si el pago es combinado; si Top F incluye Súper F; qué cuenta como prueba tangible. Plazo puesto por Claude.' },
+    { id: 'w1204-cupon-3p', titulo: 'Cupón promocional: confirmar con William si el flujo cubre el 3P', plazo: '2026-12-04', prioridad: 2,
+      notas: 'La matriz de asignación tiene regla 3P (F.com) → COM_CL_Sellers_Clientes; el 26-nov se dijo que era solo 1P. La explicación del BO cubre el 1P. Plazo puesto por Claude.' },
+    { id: 'w1204-cupon-procedimiento', titulo: 'Cupón promocional: procedimiento (Word + PDF) y diagrama simplificado', plazo: '2026-12-07', prioridad: 2,
+      notas: 'Igual que los flujos anteriores. Tipificación: Reclamo › Publicidad y ofertas › Cupón promocional (SLA 4 en Salesforce). Después, subirlo al portal en validación (5 días hábiles). Plazo puesto por Claude.' },
   ];
   (function aplicarPaquetes() {
     let entregados = [];
@@ -301,6 +310,11 @@
       if (cu && !cu.lista) { cu.titulo = 'Flujo Cupón promocional: reunión con la Pame (1-dic, 16:30) y avanzar el flujo'; cu.plazo = '2026-12-04'; cu.prioridad = 2; cu.notas = (cu.notas ? cu.notas + ' ' : '') + '1-dic: William lo quiere esta semana, pero no es la máxima prioridad.'; }
       const s50 = estado.items.find((i) => i.id === 'w1130-4006-seller-50');
       if (s50 && !s50.lista) s50.notas = (s50.notas ? s50.notas + ' ' : '') + 'Al 1-dic: 24 de 50 revisados con el revisor 4006.';
+    } },
+    // Audio «Flujo cupón promocional» (4-dic): el BO ya explicó el flujo
+    { id: 'aj-1204-cupon-explicado', fn: () => {
+      const it = estado.items.find((i) => i.id === 'w1126-cupon-promocional');
+      if (it && !it.lista) { it.lista = true; it.listaEn = Date.now(); it.notas = (it.notas ? it.notas + ' ' : '') + 'Explicado por el Backoffice el 4-dic (audio). Sigue en las tareas del 4-dic.'; }
     } },
   ];
   (function aplicarAjustes() {
