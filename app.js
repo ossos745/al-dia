@@ -193,6 +193,19 @@
       notas: 'La matriz de asignación tiene regla 3P (F.com) → COM_CL_Sellers_Clientes; el 26-nov se dijo que era solo 1P. La explicación del BO cubre el 1P. Plazo puesto por Claude.' },
     { id: 'w1204-cupon-procedimiento', titulo: 'Cupón promocional: procedimiento (Word + PDF) y diagrama simplificado', plazo: '2026-12-07', prioridad: 2,
       notas: 'Igual que los flujos anteriores. Tipificación: Reclamo › Publicidad y ofertas › Cupón promocional (SLA 4 en Salesforce). Después, subirlo al portal en validación (5 días hábiles). Plazo puesto por Claude.' },
+    // Video «Revisión de los paneles» (4-dic 14:13): William revisa las 3 hojas del panel C&D
+    { id: 'w1204-panel-futura', titulo: 'Panel C&D hoja 1: tarjeta «Fecha pactada futura»', plazo: '2026-12-09', prioridad: 1,
+      notas: 'Pedido de William. Duplicar la tarjeta «Fecha Pactada: Mañana» y cambiar su filtro a PLAZO_ENTREGA = FECHA FUTURA. Hoja de Coni: avisarle. Plazo puesto por Claude (antes de la presentación del jueves 10).' },
+    { id: 'w1204-panel-rango-etiquetas', titulo: 'Panel C&D hoja 1: etiquetas del rango de incumplimiento sin «2)…5)»', plazo: '2026-12-09', prioridad: 1,
+      notas: 'William: que parta en 1 a 3 días y sin el número entre paréntesis (o numerado desde 1). Campo calculado con CASE que quite el prefijo y orden por un campo aparte. Plazo puesto por Claude.' },
+    { id: 'w1204-panel-colores', titulo: 'Confirmar con William los colores de la tabla Detalle (hoja 1)', plazo: '2026-12-09', prioridad: 2,
+      notas: 'Hoy: rojo = atrasado, naranja = reincidente. William propuso semáforo: rojo atrasado, amarillo hoy, verde fecha futura.' },
+    { id: 'w1204-panel-m20', titulo: 'Panel C&D hoja 2: explicar o ajustar los pocos M20 de Procesos', plazo: '2026-12-09', prioridad: 1,
+      notas: 'El M20 de la hoja 2 cuenta solo casos con folio en seguimiento (33 de 119 casos C&D con más de 20 días en el orquestador; el resto sin folio abierto, p. ej. reagendamiento sin contacto). Decidir con William si se suman.' },
+    { id: 'w1204-panel-escalera-cuadre', titulo: 'Panel C&D hoja 3: avisar a Coni que cuadre las tarjetas', plazo: '2026-12-07', prioridad: 1,
+      notas: 'Total de casos cuenta filas (3.401); casos distintos son 3.063 → Recuento distinto de SS_NRO. Revisar/Cerrar en tarjetas 67/49 vs gráficos 64/43. «Cerrar» debe incluir colas de desarrollo. BACKOFFICE del orquestador = PROCESOS del seguimiento.' },
+    { id: 'w1204-guion-actualizar', titulo: 'Actualizar el guion de presentación del panel C&D', plazo: '2026-12-09', prioridad: 2,
+      notas: 'Cifras nuevas, tarjetas nuevas de la escalera y respuesta de M20 (35 vs escalera). Presentación jueves 10-dic.' },
   ];
   (function aplicarPaquetes() {
     let entregados = [];
@@ -315,6 +328,13 @@
     { id: 'aj-1204-cupon-explicado', fn: () => {
       const it = estado.items.find((i) => i.id === 'w1126-cupon-promocional');
       if (it && !it.lista) { it.lista = true; it.listaEn = Date.now(); it.notas = (it.notas ? it.notas + ' ' : '') + 'Explicado por el Backoffice el 4-dic (audio). Sigue en las tareas del 4-dic.'; }
+    } },
+    // Video «Revisión de los paneles» (4-dic): el panel se le mostró a William; ajustes hechos
+    { id: 'aj-1204-panel-revisado', fn: () => {
+      ['w1201-panel-ajustes', 'w1201-reunion-jueves', 'w1202-panel-rangos', 'w1202-fuente-creacion'].forEach((id) => {
+        const it = estado.items.find((i) => i.id === id);
+        if (it && !it.lista) { it.lista = true; it.listaEn = Date.now(); it.notas = (it.notas ? it.notas + ' ' : '') + 'Cerrada el 4-dic: panel revisado con William (video «Revisión de los paneles»).'; }
+      });
     } },
   ];
   (function aplicarAjustes() {
