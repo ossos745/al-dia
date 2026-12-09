@@ -329,6 +329,18 @@
       const it = estado.items.find((i) => i.id === 'w1126-cupon-promocional');
       if (it && !it.lista) { it.lista = true; it.listaEn = Date.now(); it.notas = (it.notas ? it.notas + ' ' : '') + 'Explicado por el Backoffice el 4-dic (audio). Sigue en las tareas del 4-dic.'; }
     } },
+    // 9-dic: flujograma v0.2, solo 1P y procedimiento listos
+    { id: 'aj-1209-cupon-avance', fn: () => {
+      const cerrar = {
+        'w1204-cupon-flujograma': 'Borrador v0.2 (9-dic): la decisión de Comercial quedó en su carril; Top F y Súper F.',
+        'w1204-cupon-3p': 'Decidido 9-dic: solo 1P (0 casos 3P abiertos vs 29 1P).',
+        'w1204-cupon-procedimiento': 'Word + PDF hechos el 9-dic (Procedimientos/Cupón promocional). Falta subirlo al portal en validación.',
+      };
+      Object.entries(cerrar).forEach(([id, nota]) => {
+        const it = estado.items.find((i) => i.id === id);
+        if (it && !it.lista) { it.lista = true; it.listaEn = Date.now(); it.notas = (it.notas ? it.notas + ' ' : '') + nota; }
+      });
+    } },
     // Video «Revisión de los paneles» (4-dic): el panel se le mostró a William; ajustes hechos
     { id: 'aj-1204-panel-revisado', fn: () => {
       ['w1201-panel-ajustes', 'w1201-reunion-jueves', 'w1202-panel-rangos', 'w1202-fuente-creacion'].forEach((id) => {
