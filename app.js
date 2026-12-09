@@ -206,6 +206,11 @@
       notas: 'Total de casos cuenta filas (3.401); casos distintos son 3.063 → Recuento distinto de SS_NRO. Revisar/Cerrar en tarjetas 67/49 vs gráficos 64/43. «Cerrar» debe incluir colas de desarrollo. BACKOFFICE del orquestador = PROCESOS del seguimiento.' },
     { id: 'w1204-guion-actualizar', titulo: 'Actualizar el guion de presentación del panel C&D', plazo: '2026-12-09', prioridad: 2,
       notas: 'Cifras nuevas, tarjetas nuevas de la escalera y respuesta de M20 (35 vs escalera). Presentación jueves 10-dic.' },
+    // Audio «Pablo explica» (Pablo Varas, 9-dic): Desarrollo = Procesos; responsable de etapa vs grupo dueño
+    { id: 'w1209-explicar-responsable-dueno', titulo: 'Presentación C&D: explicar responsable de etapa (escalera) vs grupo dueño (hoja 2)', plazo: '2026-12-10', prioridad: 1,
+      notas: 'Escalera = quién tiene la etapa del caso (Reverse, Procesos, Operaciones). Hoja 2 = de qué grupo son los casos en etapa Reverse. Por eso Procesos aparece en las dos con números distintos. Desarrollo = Procesos.' },
+    { id: 'w1209-carga-orquestador-backoffice', titulo: 'Averiguar quién carga TB_NUEVO_ORQUESTADOR_LI (Desarrollo sale como BACKOFFICE)', plazo: '2026-12-11', prioridad: 2,
+      notas: 'Preguntar a Pablo Varas o a Andrés. En la escalera ese grupo debería decir PROCESOS. Consulta de historial de trabajos lista en el chat.' },
   ];
   (function aplicarPaquetes() {
     let entregados = [];
