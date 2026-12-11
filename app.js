@@ -211,6 +211,13 @@
       notas: 'Escalera = quién tiene la etapa del caso (Reverse, Procesos, Operaciones). Hoja 2 = de qué grupo son los casos en etapa Reverse. Por eso Procesos aparece en las dos con números distintos. Desarrollo = Procesos.' },
     { id: 'w1209-carga-orquestador-backoffice', titulo: 'Averiguar quién carga TB_NUEVO_ORQUESTADOR_LI (Desarrollo sale como BACKOFFICE)', plazo: '2026-12-11', prioridad: 2,
       notas: 'Preguntar a Pablo Varas o a Andrés. En la escalera ese grupo debería decir PROCESOS. Consulta de historial de trabajos lista en el chat.' },
+    // Video «Llamada con William» (11-dic 11:52): procedimiento del reporte Flujo Offline; script hecho
+    { id: 'w1211-offline-correr-enviar', titulo: 'Flujo Offline: correr el reporte automático y enviar los adjuntos por Teams', plazo: '2026-12-14', prioridad: 1,
+      notas: 'Doble clic en SCRIPTS\\reporte_flujo_offline\\«Correr reporte Flujo Offline.bat». (1) 1P con N4 Flujo Offline: cierre masivo + adjunto «1P mal creados» al grupo Novedades FACL – Regional. (2) RLO DROP_OFF: adjunto «RLO tienda» a las coordinadoras en Levantamientos / Seguimiento – Operaciones SAC (cerrar y seguir en Reproceso de Reembolso). (3) Retiro a domicilio completado: revisar en LCT y enviar a Pamela. (4) Leer los de más de 4 días. Plazo puesto por Claude.' },
+    { id: 'w1211-offline-validar-william', titulo: 'Mostrar a don William el script del Flujo Offline y validar las cifras', plazo: '2026-12-14', prioridad: 1,
+      notas: 'Prueba del 11-dic (corte 13:11): 221 casos, 10 1P Flujo Offline (William contó 13), 56 RLO tienda (William 45). Diferencias: otro corte, 5 RLO en estado NEW y órdenes con varias RLO (el script usa la del SKU o la más reciente). Plazo puesto por Claude.' },
+    { id: 'w1211-offline-dudas', titulo: 'Preguntar a don William: policies aceptadas, RLO NEW y 1P sin N4 en el Flujo Offline', plazo: '2026-12-14', prioridad: 2,
+      notas: '84 de 221 casos tienen policy Aceptado (se dijo que el offline es para policies rechazadas): ¿qué se hace con ellos? ¿Las RLO en NEW van con «RLO tienda»? ¿Qué hacer con los 13 casos 1P sin N4 en este N3? Plazo puesto por Claude.' },
   ];
   (function aplicarPaquetes() {
     let entregados = [];
@@ -351,6 +358,18 @@
       ['w1201-panel-ajustes', 'w1201-reunion-jueves', 'w1202-panel-rangos', 'w1202-fuente-creacion'].forEach((id) => {
         const it = estado.items.find((i) => i.id === id);
         if (it && !it.lista) { it.lista = true; it.listaEn = Date.now(); it.notas = (it.notas ? it.notas + ' ' : '') + 'Cerrada el 4-dic: panel revisado con William (video «Revisión de los paneles»).'; }
+      });
+    } },
+    // Video «Llamada con William» (11-dic): queries recibidas, procedimiento explicado y reporte automatizado
+    { id: 'aj-1211-offline-script', fn: () => {
+      const cerrar = {
+        'w1119-offline-base-queries': 'Cerrada el 11-dic: William mostró las queries de policies y RLO; el script las corre directo en BigQuery.',
+        'w1119-offline-1p': 'Cerrada el 11-dic: los 1P con N4 Flujo Offline van a cierre masivo y se reportan al Front Regional (video de William).',
+        'w1119-offline-reporte': 'Cerrada el 11-dic: reporte automatizado en SCRIPTS\\reporte_flujo_offline.',
+      };
+      Object.entries(cerrar).forEach(([id, nota]) => {
+        const it = estado.items.find((i) => i.id === id);
+        if (it && !it.lista) { it.lista = true; it.listaEn = Date.now(); it.notas = (it.notas ? it.notas + ' ' : '') + nota; }
       });
     } },
   ];
