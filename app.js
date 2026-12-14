@@ -218,6 +218,11 @@
       notas: 'Prueba del 11-dic (corte 13:11): 221 casos, 10 1P Flujo Offline (William contó 13), 56 RLO tienda (William 45). Diferencias: otro corte, 5 RLO en estado NEW y órdenes con varias RLO (el script usa la del SKU o la más reciente). Plazo puesto por Claude.' },
     { id: 'w1211-offline-dudas', titulo: 'Preguntar a don William: policies aceptadas, RLO NEW y 1P sin N4 en el Flujo Offline', plazo: '2026-12-14', prioridad: 2,
       notas: '84 de 221 casos tienen policy Aceptado (se dijo que el offline es para policies rechazadas): ¿qué se hace con ellos? ¿Las RLO en NEW van con «RLO tienda»? ¿Qué hacer con los 13 casos 1P sin N4 en este N3? Plazo puesto por Claude.' },
+    // audio «Will revisión-1» (14-dic)
+    { id: 'w1214-offline-a-william', titulo: 'Flujo Offline: mandar a don William el Excel de coordinadoras para que lo corrija', plazo: '2026-12-14', prioridad: 1, notas: 'Un solo archivo con tablas dinámicas por área y ejecutivo, más el mensaje. Con su OK, enviarlo al grupo de Levantamientos etiquetando a las coordinadoras.' },
+    { id: 'w1214-offline-cierre-1p', titulo: 'Flujo Offline: pegar los 1P mal creados en la hoja Cerrar Caso', plazo: '2026-12-14', prioridad: 1, notas: 'Solo 1P con N4 Flujo Offline. Status Closed, Tipo_cierre Procede. Los que esperan reembolso no se cierran: van a las coordinadoras.' },
+    { id: 'w1214-offline-segunda-revision', titulo: 'Flujo Offline: segunda revisión de los casos con policy aprobada', plazo: '2026-12-16', prioridad: 2, notas: 'Partir por los de arrepentimiento, como pidió don William.' },
+    { id: 'w1214-policies-corte', titulo: 'Avisar a don William que la tabla de policies se corta cerca de las 17:05', plazo: '2026-12-15', prioridad: 2, notas: 'Pasa desde el viernes 11. Deja Cruces en blanco. Cuando se complete, volver a correr el reporte.' },
   ];
   (function aplicarPaquetes() {
     let entregados = [];
