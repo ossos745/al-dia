@@ -223,6 +223,12 @@
     { id: 'w1214-offline-cierre-1p', titulo: 'Flujo Offline: pegar los 1P mal creados en la hoja Cerrar Caso', plazo: '2026-12-14', prioridad: 1, notas: 'Solo 1P con N4 Flujo Offline. Status Closed, Tipo_cierre Procede. Los que esperan reembolso no se cierran: van a las coordinadoras.' },
     { id: 'w1214-offline-segunda-revision', titulo: 'Flujo Offline: segunda revisión de los casos con policy aprobada', plazo: '2026-12-16', prioridad: 2, notas: 'Partir por los de arrepentimiento, como pidió don William.' },
     { id: 'w1214-policies-corte', titulo: 'Avisar a don William que la tabla de policies se corta cerca de las 17:05', plazo: '2026-12-15', prioridad: 2, notas: 'Pasa desde el viernes 11. Deja Cruces en blanco. Cuando se complete, volver a correr el reporte.' },
+    // audio «Reunión 15-12-1» (15-dic): revisión del panel C&D
+    { id: 'w1215-panel-correcciones', titulo: 'Panel C&D: corregir las hojas M20 y Escalera antes de las 15:00', plazo: '2026-12-15', prioridad: 1, notas: 'M20: filtro de antigüedad sin números ni «Sin información»; decir folios (no casos) en atrasados y en fecha; decidir el gráfico Casos M20 por área. Escalera: casos por motivo en vez de N3, separado en Revisar y Cerrar.' },
+    { id: 'w1215-panel-presentar', titulo: 'Presentar las hojas M20 y Escalera del panel C&D (15:00)', plazo: '2026-12-15', prioridad: 1, notas: 'Coni presenta la hoja 1. Saber explicar la diferencia entre caso y folio, y de dónde sale cada dato.' },
+    { id: 'w1215-panel-glosario', titulo: 'Panel C&D: agregar un glosario al pie de las hojas', plazo: '2026-12-16', prioridad: 2, notas: 'Explicar folio atrasado sin feedback, M20, en fecha, responsable, revisar y cerrar. Rangos como +10, +15, +20 y +30. Plazo puesto por Claude.' },
+    { id: 'w1215-panel-dotacion', titulo: 'Panel C&D: revisar el área con la dotación del portal', plazo: '2026-12-18', prioridad: 2, notas: 'Hoy el área de la hoja M20 sale del grupo de atención, no de la dotación. Ver con Coni cómo lo cruza ella. Plazo puesto por Claude.' },
+    { id: 'w1215-panel-isaac', titulo: 'Panel C&D: definir quién lo pule con Isaac para la presentación siguiente', plazo: '2026-12-16', prioridad: 2, notas: 'Se presenta la semana siguiente, con las correcciones que salgan hoy. Plazo puesto por Claude.' },
   ];
   (function aplicarPaquetes() {
     let entregados = [];
