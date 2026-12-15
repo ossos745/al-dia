@@ -229,6 +229,12 @@
     { id: 'w1215-panel-glosario', titulo: 'Panel C&D: agregar un glosario al pie de las hojas', plazo: '2026-12-16', prioridad: 2, notas: 'Explicar folio atrasado sin feedback, M20, en fecha, responsable, revisar y cerrar. Rangos como +10, +15, +20 y +30. Plazo puesto por Claude.' },
     { id: 'w1215-panel-dotacion', titulo: 'Panel C&D: revisar el área con la dotación del portal', plazo: '2026-12-18', prioridad: 2, notas: 'Hoy el área de la hoja M20 sale del grupo de atención, no de la dotación. Ver con Coni cómo lo cruza ella. Plazo puesto por Claude.' },
     { id: 'w1215-panel-isaac', titulo: 'Panel C&D: definir quién lo pule con Isaac para la presentación siguiente', plazo: '2026-12-16', prioridad: 2, notas: 'Se presenta la semana siguiente, con las correcciones que salgan hoy. Plazo puesto por Claude.' },
+    // Audio «Revisión con gonzalo PANEL C&D» (15-dic)
+    { id: 'w1215b-m20-ajustes', titulo: 'Panel C&D: ajustar la hoja M20 con lo que pidió Gonzalo', plazo: '2026-12-17', prioridad: 1, notas: 'Tabla de folios por área (total, atrasados, hoy, mañana, futura y sin fecha) en vez de atraso promedio y máximo. Cantidad además del porcentaje en M20 por área. M20 por N3 separado en cambio y devolución. Plazo puesto por Claude.' },
+    { id: 'w1215b-escalera-responsable', titulo: 'Panel C&D: explicar en Escalera cómo se asigna el responsable', plazo: '2026-12-17', prioridad: 1, notas: 'Depende del motivo, es decir, de la gestión pendiente. Confirmar también qué N2 y N3 incluye la hoja. Plazo puesto por Claude.' },
+    { id: 'w1215b-propietario', titulo: 'Panel C&D: pedir las columnas de propietario para la Escalera', plazo: '2026-12-17', prioridad: 2, notas: 'COLA_CASO y COLA_PROPIETARIO están en el Excel del orquestador, pero no en la tabla del panel. Averiguar quién carga la tabla. Sumar la vista sin sacar la de responsable. Plazo puesto por Claude.' },
+    { id: 'w1215b-coordinadoras', titulo: 'Panel C&D: mostrarlo a las coordinadoras antes de la bajada', plazo: '2026-12-18', prioridad: 1, notas: 'Recoger su opinión y ver cómo se controla que tomen los casos por revisar y cerrar. Plazo puesto por Claude.' },
+    { id: 'w1215b-bajada', titulo: 'Panel C&D: bajada de las tres hojas', plazo: '2026-12-21', prioridad: 1, notas: 'Fecha conversada en la reunión con Gonzalo.' },
   ];
   (function aplicarPaquetes() {
     let entregados = [];
@@ -246,6 +252,14 @@
   // Ajustes de una sola vez a tareas que ya llegaron en un paquete (si ya las tenías, se corrige el título).
   const CLAVE_AJUSTES = 'al-dia:ajustes';
   const AJUSTES = [
+    { id: 'aj-1215-panel-presentado', fn: () => {
+      ['w1215-panel-correcciones', 'w1215-panel-presentar', 'w1215-panel-glosario'].forEach((id) => {
+        const it = estado.items.find((i) => i.id === id);
+        if (it && !it.lista) { it.lista = true; it.listaEn = Date.now(); it.notas = (it.notas ? it.notas + ' ' : '') + 'Presentado el 15-dic.'; }
+      });
+      const p = estado.items.find((i) => i.id === 'w1215-panel-isaac');
+      if (p && !p.lista) { p.titulo = 'Panel C&D: pulir lo visual con Isaac'; p.plazo = '2026-12-18'; p.notas = 'Coni y Benjamín con Isaac, antes de la bajada del 21-dic.'; }
+    } },
     { id: 'aj-1117-flujo-online', fn: () => {
       ['w1117-recordar-comunicado', 'w1117-flujograma-reembolso', 'w1117-procedimiento-reembolso'].forEach((id) => {
         const it = estado.items.find((i) => i.id === id);
