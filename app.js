@@ -239,6 +239,12 @@
     { id: 'w1218-m20-tabla', titulo: 'Panel C&D: abrir la tabla por fecha pactada a todos los casos', plazo: '2026-12-18', prioridad: 1, notas: 'Hoja M20: sin la condición M20. Columnas: Fecha incumplida, Fecha hoy, Fecha mañana, Fecha futura y Total de casos. Separar la fecha futura según los días que faltan. Quitar el filtro M20 y dejar el de antigüedad. Ajustar título y glosario.' },
     { id: 'w1218-escalera-accion', titulo: 'Panel C&D: definir con Coni los casos de Operaciones sin acción', plazo: '2026-12-21', prioridad: 1, notas: 'La acción sale de una lista fija de motivos. Decidir cuáles se suman a Cerrar, qué pasa con las gestiones en curso y si los casos del área Procesos siguen en la hoja.' },
     { id: 'w1218-respaldo-panel', titulo: 'Panel C&D: estudiar las tres hojas para ser respaldo', plazo: '', prioridad: 3, notas: 'Saber de dónde sale cada número y poder explicarlo.' },
+    // Audio «Reunión 4006 18 12» (18-dic)
+    { id: 'w1218b-4006-segunda', titulo: 'Flujo 4006: segunda vuelta de lo que mande HD', plazo: '2026-12-21', prioridad: 1, notas: 'HD manda su segunda revisión el viernes 18 en la tarde. Revisar solo lo que HD no asuma.' },
+    { id: 'w1218b-4006-falaflex', titulo: 'Flujo 4006: preguntar a William qué se hace con los Falaflex', plazo: '2026-12-21', prioridad: 1, notas: 'Ver el detalle en la ficha de la reunión. Preguntar también por los directos de retail. Plazo puesto por Claude.' },
+    { id: 'w1218b-4006-separar', titulo: 'Flujo 4006: separar los casos que no pasan por HD', plazo: '2026-12-21', prioridad: 1, notas: 'Falaflex y salidas directas no se discuten con HD. La lista está en la ficha de la reunión. Plazo puesto por Claude.' },
+    { id: 'w1218b-4006-reunion', titulo: 'Flujo 4006: reunión con HD', plazo: '2026-12-22', prioridad: 1, notas: 'Llevar solo lo que nadie asumió en la segunda vuelta. Acordar el nombre de la etiqueta para salidas directas. Si no alcanza, miércoles 23.' },
+    { id: 'w1218b-4006-nuevos', titulo: 'Flujo 4006: revisar los casos nuevos cuando HD responda', plazo: '2026-12-23', prioridad: 2, notas: 'Los que queden con respuestas distintas pasan al cierre siguiente. Plazo puesto por Claude.' },
   ];
   (function aplicarPaquetes() {
     let entregados = [];
