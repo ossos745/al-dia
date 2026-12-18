@@ -235,6 +235,10 @@
     { id: 'w1215b-propietario', titulo: 'Panel C&D: pedir las columnas de propietario para la Escalera', plazo: '2026-12-17', prioridad: 2, notas: 'COLA_CASO y COLA_PROPIETARIO están en el Excel del orquestador, pero no en la tabla del panel. Averiguar quién carga la tabla. Sumar la vista sin sacar la de responsable. Plazo puesto por Claude.' },
     { id: 'w1215b-coordinadoras', titulo: 'Panel C&D: mostrarlo a las coordinadoras antes de la bajada', plazo: '2026-12-18', prioridad: 1, notas: 'Recoger su opinión y ver cómo se controla que tomen los casos por revisar y cerrar. Plazo puesto por Claude.' },
     { id: 'w1215b-bajada', titulo: 'Panel C&D: bajada de las tres hojas', plazo: '2026-12-21', prioridad: 1, notas: 'Fecha conversada en la reunión con Gonzalo.' },
+    // Audio «Revisión paneles 18 12» (18-dic)
+    { id: 'w1218-m20-tabla', titulo: 'Panel C&D: abrir la tabla por fecha pactada a todos los casos', plazo: '2026-12-18', prioridad: 1, notas: 'Hoja M20: sin la condición M20. Columnas: Fecha incumplida, Fecha hoy, Fecha mañana, Fecha futura y Total de casos. Separar la fecha futura según los días que faltan. Quitar el filtro M20 y dejar el de antigüedad. Ajustar título y glosario.' },
+    { id: 'w1218-escalera-accion', titulo: 'Panel C&D: definir con Coni los casos de Operaciones sin acción', plazo: '2026-12-21', prioridad: 1, notas: 'La acción sale de una lista fija de motivos. Decidir cuáles se suman a Cerrar, qué pasa con las gestiones en curso y si los casos del área Procesos siguen en la hoja.' },
+    { id: 'w1218-respaldo-panel', titulo: 'Panel C&D: estudiar las tres hojas para ser respaldo', plazo: '', prioridad: 3, notas: 'Saber de dónde sale cada número y poder explicarlo.' },
   ];
   (function aplicarPaquetes() {
     let entregados = [];
@@ -252,6 +256,14 @@
   // Ajustes de una sola vez a tareas que ya llegaron en un paquete (si ya las tenías, se corrige el título).
   const CLAVE_AJUSTES = 'al-dia:ajustes';
   const AJUSTES = [
+    { id: 'aj-1218-panel', fn: () => {
+      const m = estado.items.find((i) => i.id === 'w1215b-m20-ajustes');
+      if (m && !m.lista) { m.lista = true; m.listaEn = Date.now(); m.notas = (m.notas ? m.notas + ' ' : '') + 'Hecho y revisado el 18-dic.'; }
+      const d = estado.items.find((i) => i.id === 'w1215-panel-dotacion');
+      if (d && !d.lista) { d.titulo = 'Panel C&D: corregir el área con la dotación del portal'; d.plazo = '2026-12-18'; d.prioridad = 1; d.notas = 'Pedido para hoy. Sirve para los casos con ejecutivo; falta definir qué área se muestra cuando el caso está en una cola.'; }
+      const c = estado.items.find((i) => i.id === 'w1215b-coordinadoras');
+      if (c && !c.lista) { c.titulo = 'Panel C&D: mostrarlo primero a las coordinadoras'; c.plazo = '2026-12-21'; c.notas = 'Su visto bueno sirve de aval. Después se presenta la versión definitiva. Falta confirmar quién agenda. Plazo puesto por Claude.'; }
+    } },
     { id: 'aj-1215-panel-presentado', fn: () => {
       ['w1215-panel-correcciones', 'w1215-panel-presentar', 'w1215-panel-glosario'].forEach((id) => {
         const it = estado.items.find((i) => i.id === id);
