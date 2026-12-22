@@ -260,6 +260,15 @@
     { id: 'w1222b-n3', titulo: 'Panel C&D, M20: agregar tabla con las tipologías (N3)', plazo: '2026-12-23', prioridad: 1, notas: 'Pedido de William. En la reunión también se habló de un filtro por N3. Plazo puesto por Claude.' },
     { id: 'w1222b-enlace', titulo: 'Panel C&D: compartir el enlace a las coordinadoras', plazo: '2026-12-24', prioridad: 2, notas: 'Después de los ajustes. Avisar cuando pase a producción. Plazo puesto por Claude.' },
     { id: 'w1222b-dos-veces', titulo: 'Panel C&D: actualizar dos veces al día cuando se automatice', plazo: '', prioridad: 3, notas: 'Con Coni y Cristóbal. Falta definir las horas.' },
+    // Audio «Reunión C&D con Cristóbal» (22-dic)
+    { id: 'w1222c-compartidos', titulo: 'Panel C&D: mandar a Cristóbal los 25 casos compartidos', plazo: '2026-12-23', prioridad: 1, notas: 'Están en la ficha de la reunión. Él ve cuáles se separan. Plazo puesto por Claude.' },
+    { id: 'w1222c-motivos', titulo: 'Panel C&D: mandar a Cristóbal la lista de motivos con su responsable', plazo: '2026-12-23', prioridad: 1, notas: 'Para que valide cuáles son de Procesos y cuáles de Operaciones. Plazo puesto por Claude.' },
+    { id: 'w1222c-cierre', titulo: 'Panel C&D, Escalera: marcar Cerrar solo si todas las líneas están para cierre', plazo: '2026-12-24', prioridad: 1, notas: 'Hoy basta con una línea. No afecta a ningún caso el 22-dic. Plazo puesto por Claude.' },
+    { id: 'w1222c-duplicados', titulo: 'Panel C&D: armar la lista de casos duplicados', plazo: '2026-12-28', prioridad: 2, notas: 'Misma orden y mismo SKU, sin SERNAC. Validar con William cuál se cierra: cerrar el más antiguo borra la antigüedad real. Plazo puesto por Claude.' },
+    { id: 'w1222c-contador', titulo: 'Panel C&D: contador de días para folios atrasados con feedback', plazo: '2026-12-28', prioridad: 2, notas: 'Falta definir el plazo: 2, 4 o 5 días. Plazo de la tarea puesto por Claude.' },
+    { id: 'w1222c-lr-sernac', titulo: 'C&D: llevar a Operaciones los cierres de Línea Roja y SERNAC', plazo: '2026-12-28', prioridad: 2, notas: 'Procesos no puede cerrar esos casos. Plazo puesto por Claude.' },
+    { id: 'w1222c-rechazos', titulo: 'C&D: revisar con Operaciones los rechazos de retiro y los terminados sin cierre', plazo: '2026-12-28', prioridad: 2, notas: 'Son los que HD da por terminados, pero siguen abiertos en sistema. Plazo puesto por Claude.' },
+    { id: 'w1222c-propios', titulo: 'Panel C&D: ver cómo mostrar solo los casos propios', plazo: '', prioridad: 3, notas: 'Hoy el filtro también trae los casos compartidos.' },
   ];
   (function aplicarPaquetes() {
     let entregados = [];
@@ -277,6 +286,12 @@
   // Ajustes de una sola vez a tareas que ya llegaron en un paquete (si ya las tenías, se corrige el título).
   const CLAVE_AJUSTES = 'al-dia:ajustes';
   const AJUSTES = [
+    { id: 'aj-1222c-panel', fn: () => {
+      const lista = (id, nota) => { const it = estado.items.find((i) => i.id === id); if (it && !it.lista) { it.lista = true; it.listaEn = Date.now(); it.notas = (it.notas ? it.notas + ' ' : '') + nota; } };
+      lista('w1222b-recarga', 'Recargado el 22-dic a las 15:48.');
+      ['w1222b-m20-antiguedad', 'w1222b-region', 'w1222b-folio', 'w1222b-n3'].forEach((id) => lista(id, 'Hecho el 22-dic.'));
+      lista('w1222-responsables', 'Conversado con Cristóbal el 22-dic. Sigue en las tareas nuevas.');
+    } },
     { id: 'aj-1222b-presentado', fn: () => {
       ['w1222-panel-actualizar', 'w1215b-coordinadoras', 'w1215b-bajada'].forEach((id) => {
         const it = estado.items.find((i) => i.id === id);
