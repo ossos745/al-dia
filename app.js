@@ -245,6 +245,13 @@
     { id: 'w1218b-4006-separar', titulo: 'Flujo 4006: separar los casos que no pasan por HD', plazo: '2026-12-21', prioridad: 1, notas: 'Falaflex y salidas directas no se discuten con HD. La lista está en la ficha de la reunión. Plazo puesto por Claude.' },
     { id: 'w1218b-4006-reunion', titulo: 'Flujo 4006: reunión con HD', plazo: '2026-12-22', prioridad: 1, notas: 'Llevar solo lo que nadie asumió en la segunda vuelta. Acordar el nombre de la etiqueta para salidas directas. Si no alcanza, miércoles 23.' },
     { id: 'w1218b-4006-nuevos', titulo: 'Flujo 4006: revisar los casos nuevos cuando HD responda', plazo: '2026-12-23', prioridad: 2, notas: 'Los que queden con respuestas distintas pasan al cierre siguiente. Plazo puesto por Claude.' },
+    // Audio «Reunión grupo 22 12» (22-dic)
+    { id: 'w1222-panel-actualizar', titulo: 'Panel C&D: actualizar los datos antes de presentar', plazo: '2026-12-22', prioridad: 1, notas: 'Más opciones → Actualizar datos. Hoy no se cambia nada más. No entrar en detalle con los casos compartidos.' },
+    { id: 'w1222-contactabilidad', titulo: 'Panel C&D: marcar los casos sin acción que son de contactabilidad', plazo: '2026-12-24', prioridad: 1, notas: 'Con Coni y Cristóbal. Cruzar los casos con las tareas y su propietario. Después filtrar lo que quede sin acción. Evidencia y flujo offline necesitan una acción propia. Plazo puesto por Claude.' },
+    { id: 'w1222-responsables', titulo: 'Panel C&D: definir con Cristóbal los casos con más de un responsable', plazo: '2026-12-24', prioridad: 1, notas: 'Pasa porque cada producto puede tener su propio RLO. Ver también los casos del área Procesos que figuran en Operaciones: la coordinadora no sabe si le tocan. Plazo puesto por Claude.' },
+    { id: 'w1222-hoja1', titulo: 'Panel C&D, hoja 1: cambiar «Sin fecha pactada» por «En espera de agendamiento»', plazo: '2026-12-23', prioridad: 2, notas: 'Coordinar con Coni. Revisar también si el filtro Responsable se queda. Plazo puesto por Claude.' },
+    { id: 'w1222-cancelados', titulo: 'Panel C&D: mostrar los RLO cancelados', plazo: '2026-12-24', prioridad: 2, notas: 'Hoy salen como «En proceso de agendamiento». Plazo puesto por Claude.' },
+    { id: 'w1222-propietario', titulo: 'Panel C&D: pasar la vista por propietario a la Escalera', plazo: '2026-12-24', prioridad: 2, notas: 'Ya está armada en la copia. Sacar los casos cerrados, que salen «Sin información». Plazo puesto por Claude.' },
   ];
   (function aplicarPaquetes() {
     let entregados = [];
@@ -262,6 +269,16 @@
   // Ajustes de una sola vez a tareas que ya llegaron en un paquete (si ya las tenías, se corrige el título).
   const CLAVE_AJUSTES = 'al-dia:ajustes';
   const AJUSTES = [
+    { id: 'aj-1222-panel', fn: () => {
+      const lista = (id, nota) => { const it = estado.items.find((i) => i.id === id); if (it && !it.lista) { it.lista = true; it.listaEn = Date.now(); it.notas = (it.notas ? it.notas + ' ' : '') + nota; } };
+      lista('w1218-m20-tabla', 'Hecho el 18-dic.');
+      lista('w1215b-propietario', 'Las columnas ya están en la fuente del panel.');
+      lista('w1218-escalera-accion', 'Revisado el 22-dic: sigue en la tarea de contactabilidad.');
+      const e = estado.items.find((i) => i.id === 'w1218b-4006-segunda');
+      if (e && !e.lista) { e.titulo = 'Flujo 4006: mandar el cruce por el grupo con HD'; e.plazo = '2026-12-22'; e.notas = 'Falta la última revisada y el formato. Mandarlo por el grupo donde HD compartió el archivo.'; }
+      const r = estado.items.find((i) => i.id === 'w1218b-4006-reunion');
+      if (r && !r.lista) { r.plazo = '2026-12-23'; r.notas = 'Llevar solo lo que nadie asumió en la segunda vuelta. Acordar el nombre de la etiqueta para salidas directas.'; }
+    } },
     { id: 'aj-1218-panel', fn: () => {
       const m = estado.items.find((i) => i.id === 'w1215b-m20-ajustes');
       if (m && !m.lista) { m.lista = true; m.listaEn = Date.now(); m.notas = (m.notas ? m.notas + ' ' : '') + 'Hecho y revisado el 18-dic.'; }
