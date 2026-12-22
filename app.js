@@ -252,6 +252,14 @@
     { id: 'w1222-hoja1', titulo: 'Panel C&D, hoja 1: cambiar «Sin fecha pactada» por «En espera de agendamiento»', plazo: '2026-12-23', prioridad: 2, notas: 'Coordinar con Coni. Revisar también si el filtro Responsable se queda. Plazo puesto por Claude.' },
     { id: 'w1222-cancelados', titulo: 'Panel C&D: mostrar los RLO cancelados', plazo: '2026-12-24', prioridad: 2, notas: 'Hoy salen como «En proceso de agendamiento». Plazo puesto por Claude.' },
     { id: 'w1222-propietario', titulo: 'Panel C&D: pasar la vista por propietario a la Escalera', plazo: '2026-12-24', prioridad: 2, notas: 'Ya está armada en la copia. Sacar los casos cerrados, que salen «Sin información». Plazo puesto por Claude.' },
+    // Audio «Presentación panel» y mensaje de William (22-dic)
+    { id: 'w1222b-recarga', titulo: 'Panel C&D: pedir que recarguen el orquestador con el archivo de hoy', plazo: '2026-12-22', prioridad: 1, notas: 'La última carga trajo un archivo del 17-dic. Por eso M20 muestra «Sin información». Después, Actualizar datos.' },
+    { id: 'w1222b-m20-antiguedad', titulo: 'Panel C&D, M20: tomar la antigüedad de la tabla de seguimiento', plazo: '2026-12-23', prioridad: 1, notas: 'Pedido de William: revisar lo que sale sin información. Así deja de depender del orquestador. Plazo puesto por Claude.' },
+    { id: 'w1222b-region', titulo: 'Panel C&D, hoja 1: filtro Región Metropolitana / regiones', plazo: '2026-12-23', prioridad: 1, notas: 'Pedido de William. La región ya está en la tabla de seguimiento. Coordinar con Coni. Plazo puesto por Claude.' },
+    { id: 'w1222b-folio', titulo: 'Panel C&D, hoja 1: filtro por folio', plazo: '2026-12-23', prioridad: 1, notas: 'Pedido de William. Coordinar con Coni. Plazo puesto por Claude.' },
+    { id: 'w1222b-n3', titulo: 'Panel C&D, M20: agregar tabla con las tipologías (N3)', plazo: '2026-12-23', prioridad: 1, notas: 'Pedido de William. En la reunión también se habló de un filtro por N3. Plazo puesto por Claude.' },
+    { id: 'w1222b-enlace', titulo: 'Panel C&D: compartir el enlace a las coordinadoras', plazo: '2026-12-24', prioridad: 2, notas: 'Después de los ajustes. Avisar cuando pase a producción. Plazo puesto por Claude.' },
+    { id: 'w1222b-dos-veces', titulo: 'Panel C&D: actualizar dos veces al día cuando se automatice', plazo: '', prioridad: 3, notas: 'Con Coni y Cristóbal. Falta definir las horas.' },
   ];
   (function aplicarPaquetes() {
     let entregados = [];
@@ -269,6 +277,12 @@
   // Ajustes de una sola vez a tareas que ya llegaron en un paquete (si ya las tenías, se corrige el título).
   const CLAVE_AJUSTES = 'al-dia:ajustes';
   const AJUSTES = [
+    { id: 'aj-1222b-presentado', fn: () => {
+      ['w1222-panel-actualizar', 'w1215b-coordinadoras', 'w1215b-bajada'].forEach((id) => {
+        const it = estado.items.find((i) => i.id === id);
+        if (it && !it.lista) { it.lista = true; it.listaEn = Date.now(); it.notas = (it.notas ? it.notas + ' ' : '') + 'Presentado a las coordinadoras el 22-dic.'; }
+      });
+    } },
     { id: 'aj-1222-panel', fn: () => {
       const lista = (id, nota) => { const it = estado.items.find((i) => i.id === id); if (it && !it.lista) { it.lista = true; it.listaEn = Date.now(); it.notas = (it.notas ? it.notas + ' ' : '') + nota; } };
       lista('w1218-m20-tabla', 'Hecho el 18-dic.');
